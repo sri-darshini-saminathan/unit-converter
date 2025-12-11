@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unit Converter</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 20px; 
+            background: #f2f2f2; 
+        }
+        h1 { text-align: center; }
+        .box { 
+            background:white; 
+            padding:15px; 
+            margin:15px 0; 
+            border-radius:10px; 
+        }
+        input { 
+            width: 45%; 
+            padding:10px; 
+            margin:5px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Unit Converter</h1>
+
+    <div class="box">
+        <h2>Length Converter (cm ⇌ m)</h2>
+        <input id="cm" placeholder="Enter cm" oninput="cmToM()">
+        <input id="meter" placeholder="Enter m" oninput="mToCm()">
+    </div>
+
+    <div class="box">
+        <h2>Temperature Converter (°C ⇌ °F)</h2>
+        <input id="c" placeholder="Enter °C" oninput="cToF()">
+        <input id="f" placeholder="Enter °F" oninput="fToC()">
+    </div>
+
+    <div class="box">
+        <h2>Weight Converter (kg ⇌ g)</h2>
+        <input id="kg" placeholder="Enter kg" oninput="kgToG()">
+        <input id="g" placeholder="Enter g" oninput="gToKg()">
+    </div>
+
+    <div class="box">
+        <h2>Currency Converter (INR ⇌ USD)</h2>
+        <input id="inr" placeholder="Enter INR" oninput="inrToUsd()">
+        <input id="usd" placeholder="Enter USD" oninput="usdToInr()">
+    </div>
+
+<script>
+function cmToM(){ 
+    document.getElementById("meter").value = document.getElementById("cm").value / 100; 
+}
+function mToCm(){ 
+    document.getElementById("cm").value = document.getElementById("meter").value * 100; 
+}
+
+function cToF(){ 
+    document.getElementById("f").value = (document.getElementById("c").value * 9/5) + 32; 
+}
+function fToC(){ 
+    document.getElementById("c").value = (document.getElementById("f").value - 32) * 5/9; 
+}
+
+function kgToG(){ 
+    document.getElementById("g").value = document.getElementById("kg").value * 1000; 
+}
+function gToKg(){ 
+    document.getElementById("kg").value = document.getElementById("g").value / 1000; 
+}
+
+function inrToUsd(){ 
+    document.getElementById("usd").value = (document.getElementById("inr").value / 83).toFixed(2); 
+}
+function usdToInr(){ 
+    document.getElementById("inr").value = (document.getElementById("usd").value * 83).toFixed(2); 
+}
+</script>
+
+</body>
+</html>
